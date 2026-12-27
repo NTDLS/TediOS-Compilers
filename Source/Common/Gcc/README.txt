@@ -36,7 +36,7 @@ FileSystem/Development and FileSystem/System/Libraries.
      configure --build=x86_64-pc-cygwin --host=x86_64-pc-cygwin --target=x86_64-tedios --prefix=<cross> --with-sysroot=<sysroot> <options>
      CXX="g++ -std=gnu++14" CFLAGS=-O1 CXXFLAGS=-O1
 3. The compiler that runs in TediOS: make -k all-gcc, after
-     configure --build=x86_64-pc-cygwin --host=x86_64-tedios --target=x86_64-tedios --prefix=/Development --bindir=/Apps/Utility --libdir=/Development/Compilers
+     configure --build=x86_64-pc-cygwin --host=x86_64-tedios --target=x86_64-tedios --prefix=/Development --bindir=/Apps --libdir=/Development/Compilers
      --libexecdir=/Development/Compilers --with-sysroot=/ --with-build-sysroot=<sysroot> <options> CC="x86_64-tedios-gcc --sysroot=<sysroot>"
      CXX="x86_64-tedios-g++ --sysroot=<sysroot>" CXX_FOR_BUILD="g++ -std=gnu++14" CFLAGS=-O2 CXXFLAGS=-O2 LDFLAGS=-s
    Before make, or after it has made gcc/Makefile: PICFLAG and NO_PIE_CFLAGS in there have to be empty instead of -fno-PIE. Only gcov-tool fails,

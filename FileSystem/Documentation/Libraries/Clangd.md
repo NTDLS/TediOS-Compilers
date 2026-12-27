@@ -1,7 +1,7 @@
 # clangd
 
 [clangd](https://clangd.llvm.org) knows C and C++ like a compiler: an editor asks it for completions, errors, definitions and descriptions. It is version 23.1.8, a part of LLVM. It is in
-`\Development\Compilers\clang\bin`, not in `\Apps\Utility`, because an editor starts it, not a person.
+`\Development\Compilers\clang\bin`, not in `\Apps`, because an editor starts it, not a person.
 [Visual Dev](../Guide/VisualDev.md#completing-code) does.
 
 It compiles nothing. The compilers of TediOS are [`gcc`](GCC.md) and [`tcc`](TinyCC.md).
@@ -48,7 +48,7 @@ These options are useful:
 | Option | What it does |
 |---|---|
 | `--log=error` | Its log is in the same pipe as the answers. This leaves only the errors |
-| `--pch-storage=memory` | Keeps what it knows of the headers in memory instead of in `Apps\Utility\Clangd.bxe.Temp`. Completions then take about half the time |
+| `--pch-storage=memory` | Keeps what it knows of the headers in memory instead of in `Clangd.bxe.Temp` next to it. Completions then take about half the time |
 | `--completion-parse=always` | Waits until the headers of a file are read. Without it, the first answers are only words of the file itself |
 | `--use-dirty-headers` | A header that the editor has open is read as it is there, not from the disk |
 
