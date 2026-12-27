@@ -1,4 +1,4 @@
-# clangd, which finds the errors, completions and definitions in C and C++ for an editor. See Tools/ApplicationBuilder/SourcesFile.cs for what can be here.
+# clangd, which finds the errors, completions and definitions in C and C++ for an editor. See SourcesFile.h of ApplicationBuilder for what can be here.
 output Development\Compilers\clang\bin
 
 # Only what it uses, and without the names of its functions, which are most of the file.

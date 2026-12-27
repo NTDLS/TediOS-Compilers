@@ -61,11 +61,11 @@ The tests of GCC that run what was compiled also pass: 140 in C and 170 in C++. 
 ## How it works
 
 `gcc` does not compile. It starts `cc1` or `cc1plus`, which make assembly, then [`as` and `ld`](Binutils.md), each one after the other. The files between them are in
-`AppData\gcc\Temp` or `AppData\g++\Temp`, and are deleted.
+`Apps\Utility\gcc.bxe.Temp` or `Apps\Utility\g++.bxe.Temp`, and are deleted.
 
 | In TediOS | What it is |
 |---|---|
-| `\Apps\Gcc.bxe`, `\Apps\G++.bxe` | The commands |
+| `\Apps\Utility\Gcc.bxe`, `\Apps\Utility\G++.bxe` | The commands |
 | `\Development\Compilers\gcc\x86_64-tedios\15` | `cc1`, `cc1plus`, and headers like `stdarg.h` |
 | `\Development\Libraries` | [What starts an application](Binutils.md#the-files-for-linking), `libstdc++.a`, and `libgcc.a`: functions that the compiler calls |
 | `\Development\Includes\c++` | The headers of the C++ library |

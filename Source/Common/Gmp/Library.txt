@@ -1,4 +1,4 @@
-# GMP, MPFR and MPC: calculating with numbers of any size, for GCC. See Tools/ApplicationBuilder/SourcesFile.cs for what can be here.
+# GMP, MPFR and MPC: calculating with numbers of any size, for GCC. See SourcesFile.h of ApplicationBuilder for what can be here.
 separate
 archive
 uses Newlib

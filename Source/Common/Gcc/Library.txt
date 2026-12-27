@@ -1,4 +1,4 @@
-# GCC without the two files that make each application of it. See Tools/ApplicationBuilder/SourcesFile.cs for what can be here.
+# GCC without the two files that make each application of it. See SourcesFile.h of ApplicationBuilder for what can be here.
 separate
 archive
 uses LibStdCxx

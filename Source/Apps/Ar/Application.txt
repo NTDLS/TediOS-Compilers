@@ -1,4 +1,4 @@
-# See Tools/ApplicationBuilder/SourcesFile.cs for what can be here, and Common/Binutils/README.txt for where the files are from.
+# See SourcesFile.h of ApplicationBuilder for what can be here, and Common/Binutils/README.txt for where the files are from.
 source ..\..\Common\Binutils\Original\binutils\arlex.c
 source ..\..\Common\Binutils\Original\binutils\arparse.c
 source ..\..\Common\Binutils\Original\binutils\arsup.c

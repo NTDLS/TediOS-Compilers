@@ -1,5 +1,5 @@
 # The parts of LLVM, clang and clang-tidy that clangd uses, and clangd itself without the files in Source/Apps/Clangd. See
-# Tools/ApplicationBuilder/SourcesFile.cs for what can be here.
+# SourcesFile.h of ApplicationBuilder for what can be here.
 separate
 archive
 on-demand

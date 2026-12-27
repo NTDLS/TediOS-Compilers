@@ -12,7 +12,7 @@
 #define LOCALEDIR "/Development/share/locale"
 #define STANDARD_EXEC_PREFIX "/Development/Compilers/gcc/"
 #define STANDARD_LIBEXEC_PREFIX "/Development/Compilers/gcc/"
-#define STANDARD_BINDIR_PREFIX "/Apps/"
+#define STANDARD_BINDIR_PREFIX "/Apps/Utility/"
 #define STANDARD_STARTFILE_PREFIX "../../../"
 #define TOOLDIR_BASE_PREFIX "../../../../"
 #define ACCEL_DIR_SUFFIX ""

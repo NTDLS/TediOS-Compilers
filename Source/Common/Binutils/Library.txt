@@ -1,4 +1,4 @@
-# The parts of GNU binutils that its applications share. See Tools/ApplicationBuilder/SourcesFile.cs for what can be here.
+# The parts of GNU binutils that its applications share. See SourcesFile.h of ApplicationBuilder for what can be here.
 # Only for what names it: it has functions with the same names as those of other libraries, like zlib.
 separate
 uses Newlib

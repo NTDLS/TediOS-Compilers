@@ -1,4 +1,4 @@
-# See Tools/ApplicationBuilder/SourcesFile.cs for what can be here.
+# See SourcesFile.h of ApplicationBuilder for what can be here.
 sources Original\asm
 sources Original\common
 sources Original\macros
