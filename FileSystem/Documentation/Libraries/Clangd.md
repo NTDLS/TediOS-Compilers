@@ -18,12 +18,13 @@ After that, only what has changed is compiled. `BuildEverything.bat` keeps the `
 without it.
 
 Like every application, it only starts with the versions of the libraries that it was linked with. When a header of the API or of [Newlib](Newlib.md) has changed,
-`Build.bat` says that it has to be built again. Most of that is then only linking.
+`BuildEverything.bat` builds it again by itself after the rest, so the images never have one that can not start. Most of that is then only linking.
 
 | Measured | Time |
 |---|---|
 | On a PC with 22 threads, the first time | 30 minutes |
 | The same, when one file has changed. Most of it is linking | 26 s |
+| `BuildEverything.bat`, when only the libraries have changed | 18 s more |
 | In TediOS, in a virtual machine with 16 CPUs and 24 GB. All libraries too, with those of GCC | 47 minutes |
 
 In TediOS it needs 2 GB on the disk, with the source. One process compiles on each CPU and needs up to 1 GB, so with less memory, use fewer CPUs.
