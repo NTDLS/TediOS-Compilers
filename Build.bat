@@ -1,5 +1,5 @@
 @ECHO OFF
-REM Builds GCC, clangd, binutils, NASM and TinyCC, with the libraries of TediOS that they need. The results go to FileSystem. TediOS is where TEDIOS_SYSTEM says, or else in the
+REM Builds GCC, binutils, NASM and TinyCC, with the libraries of TediOS that they need. The results go to FileSystem. TediOS is where TEDIOS_SYSTEM says, or else in the
 REM directory TediOS-System next to this one: BuildEverything.bat there makes the images.
 REM   Build.bat          Compiles only what has changed.
 REM   Build.bat debug    The Debug build instead of Release. It goes to Obj\Debug\FileSystem.
