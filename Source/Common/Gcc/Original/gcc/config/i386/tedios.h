@@ -72,17 +72,21 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
 #undef TARGET_EXECUTABLE_SUFFIX
 #define TARGET_EXECUTABLE_SUFFIX ".bxe"
 
+/* Where the driver looks for as and ld: the directory that it is installed in, also before PATH has it. */
+#undef MD_EXEC_PREFIX
+#define MD_EXEC_PREFIX "/Apps/VisualDev/"
+
 #undef MD_STARTFILE_PREFIX
-#define MD_STARTFILE_PREFIX "/Development/Libraries/"
+#define MD_STARTFILE_PREFIX "/Apps/VisualDev/Development/Libraries/"
 
 #undef STANDARD_STARTFILE_PREFIX_1
-#define STANDARD_STARTFILE_PREFIX_1 "/Development/Libraries/"
+#define STANDARD_STARTFILE_PREFIX_1 "/Apps/VisualDev/Development/Libraries/"
 #undef STANDARD_STARTFILE_PREFIX_2
 #define STANDARD_STARTFILE_PREFIX_2 ""
 
 /* Headers that add to those of newlib, and use them with #include_next.  */
 #undef LOCAL_INCLUDE_DIR
-#define LOCAL_INCLUDE_DIR "/Development/Includes/Newlib"
+#define LOCAL_INCLUDE_DIR "/Apps/VisualDev/Development/Includes/Newlib"
 
 /* The functions of the C library that newlib has.  */
 #undef TARGET_LIBC_HAS_FUNCTION

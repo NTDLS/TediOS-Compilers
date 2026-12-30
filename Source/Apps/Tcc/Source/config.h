@@ -20,7 +20,7 @@
 
 //{B} is the disk that tcc is on, like "C:". See TediOS.cpp.
 #define CONFIG_TCCDIR				GetTccDirectory()
-#define CONFIG_TCC_SYSINCLUDEPATHS	"{B}/Development/Compilers/Tcc;{B}/Development/Includes/Newlib;{B}/Development/Includes"
-#define CONFIG_TCC_LIBPATHS			"{B}/System/Libraries;{B}/Development/Libraries"
-#define CONFIG_TCC_CRTPREFIX		"{B}/Development/Libraries"
+#define CONFIG_TCC_SYSINCLUDEPATHS	"{B}/Apps/VisualDev/Development/Compilers/Tcc;{B}/Apps/VisualDev/Development/Includes/Newlib;{B}/Apps/VisualDev/Development/Includes"
+#define CONFIG_TCC_LIBPATHS			"{B}/System/Libraries;{B}/Apps/VisualDev/Development/Libraries"
+#define CONFIG_TCC_CRTPREFIX		"{B}/Apps/VisualDev/Development/Libraries"
 #define TCC_LIBTCC1					"TCCRUNTIME.BXL"

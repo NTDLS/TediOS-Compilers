@@ -28,7 +28,7 @@ Text:	.string	"Hello from TediOS\n"
 
 ```sh
 as hello.s -o hello.o
-ld hello.o @\Development\Libraries\Main.rsp -o hello.bxe
+ld hello.o @\Apps\VisualDev\Development\Libraries\Main.rsp -o hello.bxe
 hello
 ```
 
@@ -38,7 +38,7 @@ hello
 
 ## The files for linking
 
-In `\Development\Libraries`. The build makes them, they are not in git.
+In `\Apps\VisualDev\Development\Libraries`. The build makes them, they are not in git.
 
 | File | What it is |
 |---|---|
@@ -64,7 +64,7 @@ another way, with the same meaning. `as` decides that at the end of a block of i
 
 | In `Source` | What it is |
 |---|---|
-| `Common/Binutils` | What `as` and `ld` share, as `BINUTILS.BXL`: BFD, which reads and writes object files, and `libiberty`, `libsframe` and a zlib |
+| `Common/Binutils` | What `as` and `ld` share, as `BINUTILS.BXL`: BFD, which reads and writes object files, and `libiberty`, `libsframe` and a zlib. The setup of Visual Dev installs it next to `as.bxe` |
 | `Common/Binutils/Include` | Headers that its `make` would make |
 | `Common/Binutils/Config` | What its `configure` found |
 | `Apps/As`, `Apps/Ld` | The applications. `Original` came with binutils. `Source` has what `configure` and `make` made |

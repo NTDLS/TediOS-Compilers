@@ -35,7 +35,7 @@ With `-ffreestanding`, no option is added for TediOS. That is how [the build](..
 ## Windows, and the rest of TediOS
 
 ```sh
-g++ hello.cpp @\Development\SDK.rsp -o hello.bxe
+g++ hello.cpp @\Apps\VisualDev\Development\SDK.rsp -o hello.bxe
 ```
 
 `<TediOS/API.h>` and `<TediOS/Forms/Forms.h>` have the whole API and the controls: see [the SDK](../Guide/SDK.md).
@@ -66,10 +66,10 @@ The tests of GCC that run what was compiled also pass: 140 in C and 170 in C++. 
 | In TediOS | What it is |
 |---|---|
 | `\Apps\Gcc.bxe`, `\Apps\G++.bxe` | The commands |
-| `\Development\Compilers\gcc\x86_64-tedios\15` | `cc1`, `cc1plus`, and headers like `stdarg.h` |
-| `\Development\Libraries` | [What starts an application](Binutils.md#the-files-for-linking), `libstdc++.a`, and `libgcc.a`: functions that the compiler calls |
-| `\Development\Includes\c++` | The headers of the C++ library |
-| `\Development\Includes` | Those of Newlib, and in `TediOS` those of the [SDK](../Guide/SDK.md) |
+| `\Apps\VisualDev\Development\Compilers\gcc\x86_64-tedios\15` | `cc1`, `cc1plus`, and headers like `stdarg.h` |
+| `\Apps\VisualDev\Development\Libraries` | [What starts an application](Binutils.md#the-files-for-linking), `libstdc++.a`, and `libgcc.a`: functions that the compiler calls |
+| `\Apps\VisualDev\Development\Includes\c++` | The headers of the C++ library |
+| `\Apps\VisualDev\Development\Includes` | Those of Newlib, and in `TediOS` those of the [SDK](../Guide/SDK.md) |
 
 GCC finds them on the disk that it is on itself. All but the commands are made by the build and not in git.
 

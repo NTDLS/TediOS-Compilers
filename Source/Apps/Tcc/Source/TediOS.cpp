@@ -9,11 +9,11 @@
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//The disk with the directory "Development", like "C:". Without a drive letter, tcc uses the current one.
+//The disk with the SDK, like "C:". Without a drive letter, tcc uses the current one.
 extern "C" const char *GetTccDirectory(void)
 {
 	static char sDirectory[APPLICATION_MAX_PATH];
-	if(!FindSystemFile("Development", sDirectory))
+	if(!FindSystemFile(DEVELOPMENT_DIRECTORY, sDirectory))
 	{
 		sDirectory[0] = '\0';
 	}

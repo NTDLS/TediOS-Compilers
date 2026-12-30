@@ -47,10 +47,10 @@ The build makes them, they are not in git.
 
 | Directory | What it is |
 |---|---|
-| `\Development\Compilers\Tcc` | The headers of the compiler itself, like `stdarg.h` |
-| `\Development\Includes\Newlib` | Headers that add to those of newlib. They come before them |
-| `\Development\Includes` | The headers of newlib |
-| `\Development\Libraries` | [What starts an application](Binutils.md#the-files-for-linking) |
+| `\Apps\VisualDev\Development\Compilers\Tcc` | The headers of the compiler itself, like `stdarg.h` |
+| `\Apps\VisualDev\Development\Includes\Newlib` | Headers that add to those of newlib. They come before them |
+| `\Apps\VisualDev\Development\Includes` | The headers of newlib |
+| `\Apps\VisualDev\Development\Libraries` | [What starts an application](Binutils.md#the-files-for-linking) |
 | `\System\Libraries` | The libraries |
 
 `tcc` finds them on the disk that it is on itself.
@@ -58,7 +58,7 @@ The build makes them, they are not in git.
 | In `Source` | What it is |
 |---|---|
 | `Apps/Tcc` | `Original` is TinyCC, with changes. `Source` has its settings, and `TediOS.cpp` for what it needs from TediOS |
-| `Common/TccRuntime` | `TCCRUNTIME.BXL`, the functions that its code calls, like those for atomic variables |
+| `Common/TccRuntime`, in TediOS-System | `TCCRUNTIME.BXL`, the functions that its code calls, like those for atomic variables. It is part of TediOS, so what `tcc` made also runs without the compilers |
 
 `README.txt` in `Apps/Tcc` says what was changed, and how to update it.
 
