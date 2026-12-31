@@ -1,0 +1,7 @@
+# What is compiled into it, see Documentation/Guide/Resources.md.
+version:
+  number: 0.9.28
+  name: "Tcc"
+  publisher: "NetworkDLS"
+  description: "The Tiny C Compiler."
+  url: "https://github.com/NTDLS/TediOS-Compilers"

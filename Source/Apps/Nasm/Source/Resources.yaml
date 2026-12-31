@@ -1,0 +1,7 @@
+# What is compiled into it, see Documentation/Guide/Resources.md.
+version:
+  number: 3.02.0
+  name: "Nasm"
+  publisher: "NetworkDLS"
+  description: "The Netwide Assembler."
+  url: "https://github.com/NTDLS/TediOS-Compilers"

@@ -1,0 +1,7 @@
+# What is compiled into it, see Documentation/Guide/Resources.md.
+version:
+  number: 2.45.0
+  name: "Strip"
+  publisher: "NetworkDLS"
+  description: "Removes symbols."
+  url: "https://github.com/NTDLS/TediOS-Compilers"
