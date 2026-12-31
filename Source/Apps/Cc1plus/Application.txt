@@ -1,5 +1,5 @@
 # The C++ compiler of GCC. gcc and g++ start it, not a person. See SourcesFile.h of ApplicationBuilder for what can be here.
-output Development\Compilers\gcc\x86_64-tedios\15
+output Development\Compilers\gcc\x86_64-tightos\15
 
 sources ..\..\Common\Gcc\Original\gcc\cp
 source ..\..\Common\Gcc\Original\gcc\cp\module.cc -include ..\Common\Gcc\Config\Names.h

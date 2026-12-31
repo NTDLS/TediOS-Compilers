@@ -11,7 +11,7 @@
 #define TOS_APP_NAME	"Nasm"
 #define TOS_APP_COMPANY	"NetworkDLS"
 #define TOS_APP_DESCRIPTION	"The Netwide Assembler."
-#define TOS_APP_URL	"https://github.com/NTDLS/TediOS-Compilers"
+#define TOS_APP_URL	"https://github.com/NTDLS/TightOS-Compilers"
 
 //Only for the file that they are compiled into: a library can have others with the same names.
 namespace Resources __attribute__((visibility("hidden"))) {

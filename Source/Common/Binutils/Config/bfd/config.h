@@ -305,7 +305,7 @@
 #define STDC_HEADERS 1
 
 /* If the compiler supports a TLS storage class, define it to that here */
-#define TLS //TediOS has no thread_local.
+#define TLS //TightOS has no thread_local.
 
 /* Name of host specific header file to include in trad-core.c. */
 /* #undef TRAD_HEADER */

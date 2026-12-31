@@ -1,4 +1,4 @@
-/* generated for  x86_64-tedios-gcc (GCC) 15.2.0 */
+/* generated for  x86_64-tightos-gcc (GCC) 15.2.0 */
 
 #ifndef GCC_GENERATED_STDINT_H
 #define GCC_GENERATED_STDINT_H 1

@@ -7,7 +7,7 @@ user-include Include
 user-include Original\mpfr\src
 user-include Original\mpc\src
 
-# Without it, the linker on the PC fails with "failed to convert GOTPCREL relocation". That of TediOS does not, see Binutils/README.txt.
+# Without it, the linker on the PC fails with "failed to convert GOTPCREL relocation". That of TightOS does not, see Binutils/README.txt.
 option -Wa,-mrelax-relocations=no
 
 option -DHAVE_CONFIG_H

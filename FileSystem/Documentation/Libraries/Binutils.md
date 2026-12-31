@@ -1,7 +1,7 @@
 # Binutils
 
-The assembler `as` and the linker `ld` of [GNU binutils](https://www.gnu.org/software/binutils/) 2.45, the same version that builds TediOS on the PC. They make
-applications inside of TediOS, from assembly and from the object files of the compilers, [`tcc`](TinyCC.md) and [`gcc`](GCC.md).
+The assembler `as` and the linker `ld` of [GNU binutils](https://www.gnu.org/software/binutils/) 2.45, the same version that builds TightOS on the PC. They make
+applications inside of TightOS, from assembly and from the object files of the compilers, [`tcc`](TinyCC.md) and [`gcc`](GCC.md).
 
 There are also `ar` for archives like `libx.a` (`ar rcs libx.a a.o b.o`), `strip`, which removes the names of functions and the debug information from a file, and `objcopy`,
 which changes object files or takes the bytes out of them (`objcopy -O binary a.elf a.bin`).
@@ -22,7 +22,7 @@ main:
 	xorl	%eax, %eax
 	addq	$8, %rsp
 	ret
-Text:	.string	"Hello from TediOS\n"
+Text:	.string	"Hello from TightOS\n"
 	.section .note.GNU-stack,"",@progbits
 ```
 
@@ -43,7 +43,7 @@ In `\Apps\VisualDev\Development\Libraries`. The build makes them, they are not i
 | File | What it is |
 |---|---|
 | `Main.rsp` | The options, the start and the libraries of an application with a `main()`, which uses Newlib |
-| `Application.rsp` | The same for one with `ApplicationMain()`, which only uses `TEDIOS.BXL` |
+| `Application.rsp` | The same for one with `ApplicationMain()`, which only uses `TIGHTOS.BXL` |
 | `start.obj`, `Main.o`, `Note.o` | The start of an application, what calls `main()`, and the version of the system calls |
 | `link.ld` | The linker script |
 | `libgcc.a` | Functions that code of GCC calls. Only needed when `ld` does not find one |
@@ -54,7 +54,7 @@ objects before them: `ld` only takes a library that something before it uses.
 
 ## The same as on the PC
 
-`as` and `ld` in TediOS were compared with those on the PC. `FORMS.BXL`, `SQLITE.BXL`, `BINUTILS.BXL`, `Notepad.bxe`, `CLibTest.bxe` and `Ld.bxe` itself are the
+`as` and `ld` in TightOS were compared with those on the PC. `FORMS.BXL`, `SQLITE.BXL`, `BINUTILS.BXL`, `Notepad.bxe`, `CLibTest.bxe` and `Ld.bxe` itself are the
 same, byte for byte, and so are the object files of large sources, with one exception. In the debug information of SQLite, 58 MB of assembly, one address is written in
 another way, with the same meaning. `as` decides that at the end of a block of its memory, and its structures have another size on Windows.
 

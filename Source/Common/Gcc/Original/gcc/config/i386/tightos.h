@@ -1,4 +1,4 @@
-/* Target definitions for TediOS on x86-64.
+/* Target definitions for TightOS on x86-64.
    Copyright (C) 2025 Free Software Foundation, Inc.
 
 This file is part of GCC.
@@ -26,8 +26,8 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
 #define TARGET_OS_CPP_BUILTINS()		\
   do						\
     {						\
-      builtin_define ("__TediOS__");		\
-      builtin_assert ("system=tedios");		\
+      builtin_define ("__TightOS__");		\
+      builtin_assert ("system=tightos");		\
       /* libstdc++ needs all of newlib.  */	\
       if (c_dialect_cxx ())			\
 	builtin_define ("_GNU_SOURCE");		\
@@ -37,7 +37,7 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
 /* Processes share the code of a library, and it gets the addresses of others
    from tables that the kernel fills.  With -ffreestanding, like for the kernel
    itself, only what the options say.  */
-#define TEDIOS_PIE_SPEC \
+#define TIGHTOS_PIE_SPEC \
   "%{!ffreestanding:\
      %{!mcmodel=*:%{!fpic:%{!fPIC:%{!fpie:%{!fPIE:%{!fno-pic:%{!fno-PIC:\
      %{!fno-pie:%{!fno-PIE:-fpie}}}}}}}}}\
@@ -46,7 +46,7 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
      -mno-direct-extern-access}}}"
 
 #undef CC1_SPEC
-#define CC1_SPEC TEDIOS_PIE_SPEC
+#define CC1_SPEC TIGHTOS_PIE_SPEC
 
 /* As ApplicationBuilder links.  All of it is in Development/Libraries.  */
 #undef STARTFILE_SPEC
@@ -56,7 +56,7 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
 #define ENDFILE_SPEC ""
 
 #undef LIB_SPEC
-#define LIB_SPEC "-l:NEWLIB.BXL -l:TEDIOS.BXL"
+#define LIB_SPEC "-l:NEWLIB.BXL -l:TIGHTOS.BXL"
 
 #undef LINK_SPEC
 #define LINK_SPEC "-m elf_x86_64 %{!r:\

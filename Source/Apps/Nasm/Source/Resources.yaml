@@ -4,4 +4,4 @@ version:
   name: "Nasm"
   publisher: "NetworkDLS"
   description: "The Netwide Assembler."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"

@@ -1,5 +1,5 @@
 /* Utilities to execute a program in a subprocess (possibly linked by pipes
-   with other subprocesses), and wait for it.  TediOS specialization.
+   with other subprocesses), and wait for it.  TightOS specialization.
    Copyright (C) 1996-2025 Free Software Foundation, Inc.
 
 This file is part of the libiberty library.
@@ -18,7 +18,7 @@ License along with libiberty; see the file COPYING.LIB.  If not,
 write to the Free Software Foundation, Inc., 51 Franklin Street - Fifth
 Floor, Boston, MA 02110-1301, USA.  */
 
-/* TediOS has no fork().  So a process runs until its end when it is
+/* TightOS has no fork().  So a process runs until its end when it is
    started.  */
 
 #include "config.h"
@@ -34,23 +34,23 @@ Floor, Boston, MA 02110-1301, USA.  */
 #include <process.h>
 #include <sys/stat.h>
 
-static int pex_tedios_open_read (struct pex_obj *, const char *, int);
-static int pex_tedios_open_write (struct pex_obj *, const char *, int, int);
-static pid_t pex_tedios_exec_child (struct pex_obj *, int, const char *,
+static int pex_tightos_open_read (struct pex_obj *, const char *, int);
+static int pex_tightos_open_write (struct pex_obj *, const char *, int, int);
+static pid_t pex_tightos_exec_child (struct pex_obj *, int, const char *,
 				    char * const *, char * const *,
 				    int, int, int, int,
 				    const char **, int *);
-static int pex_tedios_close (struct pex_obj *, int);
-static pid_t pex_tedios_wait (struct pex_obj *, pid_t, int *,
+static int pex_tightos_close (struct pex_obj *, int);
+static pid_t pex_tightos_wait (struct pex_obj *, pid_t, int *,
 			      struct pex_time *, int, const char **, int *);
 
 const struct pex_funcs funcs =
 {
-  pex_tedios_open_read,
-  pex_tedios_open_write,
-  pex_tedios_exec_child,
-  pex_tedios_close,
-  pex_tedios_wait,
+  pex_tightos_open_read,
+  pex_tightos_open_write,
+  pex_tightos_exec_child,
+  pex_tightos_close,
+  pex_tightos_wait,
   NULL, /* pipe */
   NULL, /* fdopenr */
   NULL, /* fdopenw */
@@ -65,14 +65,14 @@ pex_init (int flags, const char *pname, const char *tempbase)
 }
 
 static int
-pex_tedios_open_read (struct pex_obj *obj ATTRIBUTE_UNUSED, const char *name,
+pex_tightos_open_read (struct pex_obj *obj ATTRIBUTE_UNUSED, const char *name,
 		      int binary ATTRIBUTE_UNUSED)
 {
   return open (name, O_RDONLY);
 }
 
 static int
-pex_tedios_open_write (struct pex_obj *obj ATTRIBUTE_UNUSED, const char *name,
+pex_tightos_open_write (struct pex_obj *obj ATTRIBUTE_UNUSED, const char *name,
 		       int binary ATTRIBUTE_UNUSED, int append)
 {
   return open (name, O_WRONLY | O_CREAT | (append ? O_APPEND : O_TRUNC),
@@ -80,13 +80,13 @@ pex_tedios_open_write (struct pex_obj *obj ATTRIBUTE_UNUSED, const char *name,
 }
 
 static int
-pex_tedios_close (struct pex_obj *obj ATTRIBUTE_UNUSED, int fd)
+pex_tightos_close (struct pex_obj *obj ATTRIBUTE_UNUSED, int fd)
 {
   return close (fd);
 }
 
 static pid_t
-pex_tedios_exec_child (struct pex_obj *obj, int flags, const char *executable,
+pex_tightos_exec_child (struct pex_obj *obj, int flags, const char *executable,
 		       char * const * argv, char * const * env,
 		       int in, int out, int errdes,
 		       int toclose ATTRIBUTE_UNUSED, const char **errmsg,
@@ -121,7 +121,7 @@ pex_tedios_exec_child (struct pex_obj *obj, int flags, const char *executable,
 }
 
 static pid_t
-pex_tedios_wait (struct pex_obj *obj, pid_t pid, int *status,
+pex_tightos_wait (struct pex_obj *obj, pid_t pid, int *status,
 		 struct pex_time *time, int done ATTRIBUTE_UNUSED,
 		 const char **errmsg ATTRIBUTE_UNUSED,
 		 int *err ATTRIBUTE_UNUSED)

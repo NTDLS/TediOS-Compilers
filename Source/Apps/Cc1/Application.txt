@@ -1,5 +1,5 @@
 # The C compiler of GCC. gcc starts it, not a person. See SourcesFile.h of ApplicationBuilder for what can be here.
-output Development\Compilers\gcc\x86_64-tedios\15
+output Development\Compilers\gcc\x86_64-tightos\15
 
 sources ..\..\Common\Gcc\Original\gcc\c
 source ..\..\Common\Gcc\Original\gcc\main.cc

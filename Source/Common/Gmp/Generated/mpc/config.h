@@ -74,7 +74,7 @@
 #define LT_OBJDIR ".libs/"
 
 /* C compiler */
-#define MPC_CC "x86_64-tedios-gcc"
+#define MPC_CC "x86_64-tightos-gcc"
 
 /* Gcc yes or no */
 #define MPC_GCC "yes"

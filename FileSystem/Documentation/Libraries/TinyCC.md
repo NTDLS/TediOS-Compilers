@@ -1,6 +1,6 @@
 # TinyCC
 
-The C compiler of TediOS, as `tcc`: [TinyCC](https://repo.or.cz/tinycc.git) 0.9.28rc. It is one application of 330 KB that compiles, assembles and links, without
+The C compiler of TightOS, as `tcc`: [TinyCC](https://repo.or.cz/tinycc.git) 0.9.28rc. It is one application of 330 KB that compiles, assembles and links, without
 other processes. It makes applications and libraries like those of the build on the PC: ELF files with the functions of [Newlib](Newlib.md).
 
 ```sh
@@ -30,7 +30,7 @@ Its exit code is that of the application.
 | `tcc -Wall`, `-Werror`, `-g`, `-I`, `-D`, `-std=c11` | As in GCC. `tcc -h` and `tcc -hh` list everything |
 | `tcc @options.rsp` | Reads options from a file |
 
-`NEWLIB.BXL`, `TCCRUNTIME.BXL` and `TEDIOS.BXL` are always there, but an application only names the libraries that it uses. The macros `__TediOS__`, `__TINYC__` and
+`NEWLIB.BXL`, `TCCRUNTIME.BXL` and `TIGHTOS.BXL` are always there, but an application only names the libraries that it uses. The macros `__TightOS__`, `__TINYC__` and
 `__x86_64__` are defined. `__unix__`, `__linux__` and `__GNUC__` are not.
 
 A library must be in `\System\Libraries` or in the directory of its application when that starts.
@@ -39,7 +39,7 @@ A library must be in `\System\Libraries` or in the directory of its application 
 
 SQLite, 307,000 lines with its headers, takes half a second in a virtual machine. The code is larger and slower than that of GCC, because `tcc` does not optimize it.
 
-`tcc` compiles itself in TediOS. The `tcc` that comes out compiles itself again to the same file, byte for byte.
+`tcc` compiles itself in TightOS. The `tcc` that comes out compiles itself again to the same file, byte for byte.
 
 ## Where its files are
 
@@ -57,18 +57,18 @@ The build makes them, they are not in git.
 
 | In `Source` | What it is |
 |---|---|
-| `Apps/Tcc` | `Original` is TinyCC, with changes. `Source` has its settings, and `TediOS.cpp` for what it needs from TediOS |
-| `Common/TccRuntime`, in TediOS-System | `TCCRUNTIME.BXL`, the functions that its code calls, like those for atomic variables. It is part of TediOS, so what `tcc` made also runs without the compilers |
+| `Apps/Tcc` | `Original` is TinyCC, with changes. `Source` has its settings, and `TightOS.cpp` for what it needs from TightOS |
+| `Common/TccRuntime`, in TightOS-System | `TCCRUNTIME.BXL`, the functions that its code calls, like those for atomic variables. It is part of TightOS, so what `tcc` made also runs without the compilers |
 
 `README.txt` in `Apps/Tcc` says what was changed, and how to update it.
 
 ## What is missing
 
 - C++. That needs [GCC](GCC.md).
-- The [API](../API/README.md) of TediOS: it is C++, so [the SDK](../Guide/SDK.md) is for `g++`. An application of `tcc` has the C library, and no forms.
-- Thread-local variables, `_Thread_local`: a link error. TediOS has none.
+- The [API](../API/README.md) of TightOS: it is C++, so [the SDK](../Guide/SDK.md) is for `g++`. An application of `tcc` has the C library, and no forms.
+- Thread-local variables, `_Thread_local`: a link error. TightOS has none.
 - Assembly in the code with the absolute address of something, like `movl $variable, %eax`: a link error, because processes share the code. `leaq variable(%rip), %rax` works.
-- `-b` and `-bt`, which check memory and list the calls after a crash. They need signals that TediOS does not have.
+- `-b` and `-bt`, which check memory and list the calls after a crash. They need signals that TightOS does not have.
 - `pthread.h` has declarations, but no functions, as Newlib has none.
 - With `-run`: arguments with a `"` in them, and `-rstdin`.
 

@@ -1926,7 +1926,7 @@ elf_x86_64_convert_load_reloc (bfd *abfd,
 		   || no_overflow
 		   || is_pic);
 
-  /* The addresses of TediOS applications never fit in the 32 bits of an
+  /* The addresses of TightOS applications never fit in the 32 bits of an
      instruction, and the check for that comes too early to see it.  A mov
      becomes a lea, which does not need them.  */
   if (opcode != 0x8b)

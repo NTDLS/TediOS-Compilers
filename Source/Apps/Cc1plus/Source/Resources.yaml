@@ -4,4 +4,4 @@ version:
   name: "Cc1plus"
   publisher: "NetworkDLS"
   description: "The C++ compiler proper."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"

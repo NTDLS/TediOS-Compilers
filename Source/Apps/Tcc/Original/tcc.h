@@ -126,7 +126,7 @@ extern long double strtold (const char *__nptr, char **__endptr);
 # define PRINTF_LIKE(x,y) __attribute__ ((format (printf, (x), (y))))
 #endif
 
-#if defined _WIN32 || defined TARGETOS_TediOS /* TediOS has drive letters and both separators too */
+#if defined _WIN32 || defined TARGETOS_TightOS /* TightOS has drive letters and both separators too */
 # define IS_DIRSEP(c) (c == '/' || c == '\\')
 # define IS_ABSPATH(p) (IS_DIRSEP(p[0]) || (p[0] && p[1] == ':' && IS_DIRSEP(p[2])))
 # ifdef _WIN32
@@ -190,8 +190,8 @@ extern long double strtold (const char *__nptr, char **__endptr);
 # endif
 #endif
 
-/* only native compiler supports -run. For TediOS, see tcc.c */
-#if defined _WIN32 == defined TCC_TARGET_PE && !defined TARGETOS_TediOS \
+/* only native compiler supports -run. For TightOS, see tcc.c */
+#if defined _WIN32 == defined TCC_TARGET_PE && !defined TARGETOS_TightOS \
     && defined __APPLE__ == defined TCC_TARGET_MACHO
 # if defined __i386__ && defined TCC_TARGET_I386
 #  define TCC_IS_NATIVE
@@ -229,7 +229,7 @@ extern long double strtold (const char *__nptr, char **__endptr);
     || defined TARGETOS_NetBSD \
     || defined TARGETOS_FreeBSD_kernel
 # define TARGETOS_BSD 1
-#elif !(defined TCC_TARGET_PE || defined TCC_TARGET_MACHO || defined TARGETOS_TediOS)
+#elif !(defined TCC_TARGET_PE || defined TCC_TARGET_MACHO || defined TARGETOS_TightOS)
 # define TARGETOS_Linux 1 /* for tccdefs_.h */
 #endif
 
@@ -831,7 +831,7 @@ struct TCCState {
     int output_format;
     /* nth test to run with -dt -run */
     int run_test;
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
     int run_application; /* option -run: see tcc.c */
 #endif
 
@@ -1836,8 +1836,8 @@ ST_FUNC int tcc_tool_cross(TCCState *s, char **argv, int option);
 ST_FUNC int gen_makedeps(TCCState *s, const char *target, const char *filename);
 #endif
 
-#ifdef TARGETOS_TediOS
-/* ------------ TediOS.cpp ------------ */
+#ifdef TARGETOS_TightOS
+/* ------------ TightOS.cpp ------------ */
 
 const char *GetTccDirectory(void);
 const char *GetRunPath(void);

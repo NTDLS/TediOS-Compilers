@@ -6,7 +6,7 @@ uses Gmp
 uses Newlib
 
 # The headers that a compiler has itself.
-copy Include Development\Compilers\gcc\x86_64-tedios\15\include
+copy Include Development\Compilers\gcc\x86_64-tightos\15\include
 
 user-include Generated
 user-include Original\gcc
@@ -29,7 +29,7 @@ user-cpp-option -std=gnu++14
 user-cpp-option -fno-exceptions
 user-cpp-option -fno-rtti
 
-# Without it, the linker on the PC fails with "failed to convert GOTPCREL relocation". That of TediOS does not, see Binutils/README.txt.
+# Without it, the linker on the PC fails with "failed to convert GOTPCREL relocation". That of TightOS does not, see Binutils/README.txt.
 option -Wa,-mrelax-relocations=no
 user-option -Wa,-mrelax-relocations=no
 
@@ -63,7 +63,7 @@ source Original\gcc\attribs.cc -IGcc\Config\gcc -DIN_GCC -DIN_GCC_FRONTEND
 source Original\gcc\config\default-c.cc -IGcc\Config\gcc -DIN_GCC -DIN_GCC_FRONTEND
 source Original\gcc\config\i386\i386-c.cc -IGcc\Config\gcc -DIN_GCC -DIN_GCC_FRONTEND
 
-# With the directories and names of GCC in TediOS.
+# With the directories and names of GCC in TightOS.
 source Original\gcc\cppbuiltin.cc -IGcc\Config\gcc -DIN_GCC -include Gcc\Config\Names.h
 source Original\gcc\cppdefault.cc -IGcc\Config\gcc -DIN_GCC -include Gcc\Config\Names.h
 source Original\gcc\gcc.cc -IGcc\Config\gcc -DIN_GCC -include Gcc\Config\Names.h

@@ -4,4 +4,4 @@ version:
   name: "Objcopy"
   publisher: "NetworkDLS"
   description: "Copies and changes object files."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"

@@ -1,6 +1,6 @@
 # GCC
 
-The C and C++ compiler of TediOS, as `gcc` and `g++`: [GCC](https://gcc.gnu.org) 15.2, the same version that builds TediOS on the PC. It has the whole C++ library too.
+The C and C++ compiler of TightOS, as `gcc` and `g++`: [GCC](https://gcc.gnu.org) 15.2, the same version that builds TightOS on the PC. It has the whole C++ library too.
 
 ```sh
 gcc hello.c -o hello
@@ -28,21 +28,21 @@ g++ -O2 -Wall list.cpp -o list
 
 A `"` in an argument is written as in the [shell](../Guide/Shell.md), so `-DNAME=\"x y\"` of Unix is `"-DNAME=""x y"""`.
 
-The other options are in the [manual of GCC](https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/). `__TediOS__` is defined, `__unix__` and `__linux__` are not.
+The other options are in the [manual of GCC](https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/). `__TightOS__` is defined, `__unix__` and `__linux__` are not.
 
-With `-ffreestanding`, no option is added for TediOS. That is how [the build](../Guide/Building.md) compiles, so its options give the same object files here.
+With `-ffreestanding`, no option is added for TightOS. That is how [the build](../Guide/Building.md) compiles, so its options give the same object files here.
 
-## Windows, and the rest of TediOS
+## Windows, and the rest of TightOS
 
 ```sh
 g++ hello.cpp @\Apps\VisualDev\Development\SDK.rsp -o hello.bxe
 ```
 
-`<TediOS/API.h>` and `<TediOS/Forms/Forms.h>` have the whole API and the controls: see [the SDK](../Guide/SDK.md).
+`<TightOS/API.h>` and `<TightOS/Forms/Forms.h>` have the whole API and the controls: see [the SDK](../Guide/SDK.md).
 
 ## The same as on the PC
 
-These were compiled in TediOS with the options of the build, and compared with those of the PC:
+These were compiled in TightOS with the options of the build, and compared with those of the PC:
 
 | Sources | Result |
 |---|---|
@@ -63,13 +63,13 @@ The tests of GCC that run what was compiled also pass: 140 in C and 170 in C++. 
 `gcc` does not compile. It starts `cc1` or `cc1plus`, which make assembly, then [`as` and `ld`](Binutils.md), each one after the other. The files between them are in
 `Apps\gcc.bxe.Temp` or `Apps\g++.bxe.Temp`, and are deleted.
 
-| In TediOS | What it is |
+| In TightOS | What it is |
 |---|---|
 | `\Apps\Gcc.bxe`, `\Apps\G++.bxe` | The commands |
-| `\Apps\VisualDev\Development\Compilers\gcc\x86_64-tedios\15` | `cc1`, `cc1plus`, and headers like `stdarg.h` |
+| `\Apps\VisualDev\Development\Compilers\gcc\x86_64-tightos\15` | `cc1`, `cc1plus`, and headers like `stdarg.h` |
 | `\Apps\VisualDev\Development\Libraries` | [What starts an application](Binutils.md#the-files-for-linking), `libstdc++.a`, and `libgcc.a`: functions that the compiler calls |
 | `\Apps\VisualDev\Development\Includes\c++` | The headers of the C++ library |
-| `\Apps\VisualDev\Development\Includes` | Those of Newlib, and in `TediOS` those of the [SDK](../Guide/SDK.md) |
+| `\Apps\VisualDev\Development\Includes` | Those of Newlib, and in `TightOS` those of the [SDK](../Guide/SDK.md) |
 
 GCC finds them on the disk that it is on itself. All but the commands are made by the build and not in git.
 
@@ -98,7 +98,7 @@ It is not in a library file: each application has its own copy of what it uses. 
 - An exception can not leave a library (`.BXL`). It has to be caught in the same file.
 - LTO (`-flto`), plugins, sanitizers, OpenMP, and precompiled headers of the C++ library.
 - `gcov`, and `gdb`.
-- Links in `std::filesystem`: TediOS has none, so `create_symlink()` returns an error. Its paths are those of Unix. They work with `/`, also after a drive like in
+- Links in `std::filesystem`: TightOS has none, so `create_symlink()` returns an error. Its paths are those of Unix. They work with `/`, also after a drive like in
   `C:/Files/a.txt`, but `is_absolute()` and `filename()` do not know drives and `\`, and `absolute()` puts the current directory before a drive.
 
 The license of GCC is GPL 3, see `Source/Common/Gcc/Original/COPYING3`. It does not apply to what `gcc` makes, also not with its libraries

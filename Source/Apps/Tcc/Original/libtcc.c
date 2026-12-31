@@ -887,7 +887,7 @@ LIBTCCAPI TCCState *tcc_new(void)
     s->warn_implicit_function_declaration = 1;
     s->warn_discarded_qualifiers = 1;
     s->ms_extensions = 1;
-#ifndef TARGETOS_TediOS /* nothing reads them */
+#ifndef TARGETOS_TightOS /* nothing reads them */
     s->unwind_tables = 1;
 #endif
 
@@ -1305,7 +1305,7 @@ ST_FUNC int tcc_add_crt(TCCState *s1, const char *filename)
 LIBTCCAPI int tcc_add_library(TCCState *s, const char *libraryname)
 {
     static const char * const libs[] = {
-#if defined TARGETOS_TediOS
+#if defined TARGETOS_TightOS
         "%s/%s.BXL",
 #endif
 #if defined TCC_TARGET_PE
@@ -1323,7 +1323,7 @@ LIBTCCAPI int tcc_add_library(TCCState *s, const char *libraryname)
     int flags = AFF_TYPE_LIB | (s->filetype & AFF_WHOLE_ARCHIVE);
     /* if libraryname begins with a colon, it means search lib paths for
        exactly the following file, without lib prefix or anything */
-#if defined TARGETOS_TediOS
+#if defined TARGETOS_TightOS
     /* the C library and its mathematics are one file */
     if (0 == strcmp(libraryname, "c") || 0 == strcmp(libraryname, "m"))
         libraryname = "NEWLIB";
@@ -2054,7 +2054,7 @@ PUB_FUNC int tcc_parse_args(TCCState *s, int *pargc, char ***pargv)
             x = TCC_OUTPUT_MEMORY;
             goto set_output_type;
 #else
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
             run = optarg;
             s->run_application = 1;
             x = TCC_OUTPUT_EXE;

@@ -1,6 +1,6 @@
 # NASM
 
-The assembler for the syntax of Intel, as `nasm`: [NASM](https://nasm.us) 3.02, the same version that assembles the `.asm` files of TediOS on the PC. It makes the same
+The assembler for the syntax of Intel, as `nasm`: [NASM](https://nasm.us) 3.02, the same version that assembles the `.asm` files of TightOS on the PC. It makes the same
 files.
 
 `hello.asm`, with the functions of [Newlib](Newlib.md):
@@ -22,7 +22,7 @@ main:
 	ret
 
 section .rodata
-Text:	db "Hello from TediOS", 10, 0
+Text:	db "Hello from TightOS", 10, 0
 
 section .note.GNU-stack noalloc noexec nowrite progbits
 ```

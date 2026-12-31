@@ -4,4 +4,4 @@ version:
   name: "Strip"
   publisher: "NetworkDLS"
   description: "Removes symbols."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"

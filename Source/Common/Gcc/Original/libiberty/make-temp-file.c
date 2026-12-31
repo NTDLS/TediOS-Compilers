@@ -146,7 +146,7 @@ choose_tmpdir (void)
       base = try_dir (vartmp, base);
       base = try_dir (tmp, base);
       
-#ifdef __TediOS__
+#ifdef __TightOS__
       /* Each application has its own /tmp. The name has to be one that the
 	 others find too.  */
       if (base != 0)

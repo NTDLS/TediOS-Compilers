@@ -4,4 +4,4 @@ version:
   name: "As"
   publisher: "NetworkDLS"
   description: "The assembler of GNU."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"

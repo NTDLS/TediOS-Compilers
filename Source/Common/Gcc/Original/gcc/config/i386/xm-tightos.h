@@ -1,4 +1,4 @@
-/* Configuration for GCC running in TediOS.
+/* Configuration for GCC running in TightOS.
    Copyright (C) 2025 Free Software Foundation, Inc.
 
 This file is part of GCC.

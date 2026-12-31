@@ -105,7 +105,7 @@ static const char help2[] =
     "  -static                       link to static libraries (not recommended)\n"
     "  -dumpversion                  print version\n"
     "  -print-search-dirs            print search paths\n"
-#ifndef TARGETOS_TediOS
+#ifndef TARGETOS_TightOS
     "  -rstdin file                  with -run: use 'file' as custom stdin\n"
 #endif
     "  -dt                           with -run/-E: auto-define 'test_...' macros\n"
@@ -200,8 +200,8 @@ static const char version[] =
         " Windows"
 #elif defined(TCC_TARGET_MACHO)
         " Darwin"
-#elif TARGETOS_TediOS
-        " TediOS"
+#elif TARGETOS_TightOS
+        " TightOS"
 #elif TARGETOS_FreeBSD || TARGETOS_FreeBSD_kernel
         " FreeBSD"
 #elif TARGETOS_OpenBSD
@@ -231,7 +231,7 @@ static void print_search_dirs(TCCState *s)
     printf("libtcc1:\n  %s/%s\n", s->library_paths[0], CONFIG_TCC_CROSSPREFIX TCC_LIBTCC1);
 #ifdef TCC_TARGET_UNIX
     print_dirs("crt", s->crt_paths, s->nb_crt_paths);
-#ifndef TARGETOS_TediOS
+#ifndef TARGETOS_TightOS
     printf("elfinterp:\n  %s\n",  s->elfint);
 #endif
 #endif
@@ -277,7 +277,7 @@ static char *default_outputfile(TCCState *s, const char *first_file)
 #endif
     if ((s->just_deps || s->output_type == TCC_OUTPUT_OBJ) && !s->option_r && *ext)
         strcpy(ext, ".o");
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
     else if (s->output_type != TCC_OUTPUT_OBJ)
         strcpy(ext, s->output_type == TCC_OUTPUT_DLL ? ".BXL" : ".bxe");
 #endif
@@ -371,7 +371,7 @@ redo:
         s->ppfp = ppfp;
 
     if ((s->output_type == TCC_OUTPUT_MEMORY
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
       || s->run_application
 #endif
       || s->output_type == TCC_OUTPUT_PREPROCESS)
@@ -410,7 +410,7 @@ redo:
         t = 0;
     } else if (s->output_type == TCC_OUTPUT_PREPROCESS) {
         ;
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
     } else if (0 == ret && s->run_application && (s->dflag & 16)
         && (addr_t)-1 == get_sym_addr(s, "main", 0, 1)) {
         ; /* tcc -dt -run ... nothing to do if no main() */
@@ -421,7 +421,7 @@ redo:
             ret = tcc_run(s, argc, argv);
 #endif
         } else {
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
             /* An application of its own, and not in the memory of this one: it can use every
                library, and only ends itself if it crashes. */
             if (s->run_application)
@@ -433,7 +433,7 @@ redo:
                 ret = tcc_output_file(s, s->outfile);
             if (!ret && s->gen_deps)
                 gen_makedeps(s, s->outfile, s->deps_outfile);
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
             if (!ret && s->run_application)
                 ret = RunOutput(s->outfile, argc, argv);
             if (s->run_application && (s->dflag & 16) && ret) /* tcc -dt -run ... */

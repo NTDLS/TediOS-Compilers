@@ -15,8 +15,8 @@
 //The version in the file itself, see Application/FileVersion.h. It is not loaded into memory.
 
 #ifdef __ELF__
-static const char gVersionSection[] __attribute__((section(".tedios.version,\"R\",@progbits#"), used)) =
-	"15.2.0" "\0" "Gcc" "\0" "NetworkDLS" "\0" "The C compiler." "\0" "https://github.com/NTDLS/TediOS-Compilers";
+static const char gVersionSection[] __attribute__((section(".tightos.version,\"R\",@progbits#"), used)) =
+	"15.2.0" "\0" "Gcc" "\0" "NetworkDLS" "\0" "The C compiler." "\0" "https://github.com/NTDLS/TightOS-Compilers";
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

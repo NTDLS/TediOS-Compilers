@@ -30,7 +30,7 @@
 # include "config/newlib-stdint.h"
 # include "config/i386/i386elf.h"
 # include "config/i386/x86-64.h"
-# include "config/i386/tedios.h"
+# include "config/i386/tightos.h"
 # include "config/initfini-array.h"
 #endif
 #if defined IN_GCC && !defined GENERATOR_FILE && !defined USED_FOR_TARGET

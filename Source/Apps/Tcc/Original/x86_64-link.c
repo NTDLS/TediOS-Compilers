@@ -12,7 +12,7 @@
 
 #define R_NUM       R_X86_64_NUM
 
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
 #define ELF_START_ADDR 0x8000000000ull /* PROCESS_IMAGE_ADDRESS in Common/SysCall.H */
 #else
 #define ELF_START_ADDR 0x400000

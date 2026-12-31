@@ -1945,7 +1945,7 @@ ldelf_open_dynamic_archive (const char *arch ATTRIBUTE_UNUSED, search_dirs_type 
     }
   else
     {
-      /* A library of TediOS is NAME.BXL. The C library and its mathematics are one file.  */
+      /* A library of TightOS is NAME.BXL. The C library and its mathematics are one file.  */
       if (strcmp (filename, "c") == 0 || strcmp (filename, "m") == 0)
 	filename = "NEWLIB";
       len = strlen (search->name) + strlen (filename) + sizeof "/.BXL";

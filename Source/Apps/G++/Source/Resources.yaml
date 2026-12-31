@@ -4,4 +4,4 @@ version:
   name: "G++"
   publisher: "NetworkDLS"
   description: "The C++ compiler."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"

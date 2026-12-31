@@ -4,4 +4,4 @@ version:
   name: "Binutils"
   publisher: "NetworkDLS"
   description: "The Binutils library."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"

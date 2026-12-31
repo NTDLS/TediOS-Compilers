@@ -563,7 +563,7 @@ ST_FUNC int tcc_tool_cross(char **argv, int target)
 #endif
         , prefix, a0, target == 64 ? "x86_64" : "i386");
 
-#ifndef TARGETOS_TediOS /* only has code for x86-64 */
+#ifndef TARGETOS_TightOS /* only has code for x86-64 */
     if (strcmp(a0, program))
         execvp(argv[0] = program, argv);
 #endif

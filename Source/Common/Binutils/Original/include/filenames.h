@@ -32,7 +32,7 @@ Foundation, Inc., 51 Franklin Street - Fifth Floor, Boston, MA 02110-1301, USA. 
 extern "C" {
 #endif
 
-#if 1 /* TediOS has drive letters and both separators, like the systems that were here. */
+#if 1 /* TightOS has drive letters and both separators, like the systems that were here. */
 #  ifndef HAVE_DOS_BASED_FILE_SYSTEM
 #    define HAVE_DOS_BASED_FILE_SYSTEM 1
 #  endif

@@ -1,11 +1,11 @@
 /* The names and directories that the Makefile of GCC gives to the compiler for some of its files. */
 #define BASEVER "15.2.0"
 #define DEFAULT_TARGET_VERSION "15"
-#define DEFAULT_TARGET_MACHINE "x86_64-tedios"
-#define DEFAULT_REAL_TARGET_MACHINE "x86_64-tedios"
-#define TARGET_NAME "x86_64-tedios"
-#define TARGET_MACHINE "x86_64-tedios"
-#define HOST_MACHINE "x86_64-tedios"
+#define DEFAULT_TARGET_MACHINE "x86_64-tightos"
+#define DEFAULT_REAL_TARGET_MACHINE "x86_64-tightos"
+#define TARGET_NAME "x86_64-tightos"
+#define TARGET_MACHINE "x86_64-tightos"
+#define HOST_MACHINE "x86_64-tightos"
 #ifndef PREFIX
 #define PREFIX "/Apps/VisualDev/Development/"
 #endif
@@ -21,12 +21,12 @@
 #define NATIVE_SYSTEM_HEADER_DIR "/Apps/VisualDev/Development/Includes"
 #define LOCAL_INCLUDE_DIR "/usr/local/include"
 #define CROSS_INCLUDE_DIR "/${sysroot_headers_suffix}/Apps/VisualDev/Development/Includes"
-#define GCC_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tedios/15/include"
-#define FIXED_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tedios/15/include-fixed"
-#define TOOL_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tedios/15/../../../../x86_64-tedios/include"
-#define GPLUSPLUS_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tedios/15/../../../../Includes/c++"
-#define GPLUSPLUS_TOOL_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tedios/15/../../../../Includes/c++/x86_64-tedios"
-#define GPLUSPLUS_BACKWARD_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tedios/15/../../../../Includes/c++/backward"
-#define GPLUSPLUS_LIBCXX_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tedios/15/../../../../Includes/c++/v1"
+#define GCC_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tightos/15/include"
+#define FIXED_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tightos/15/include-fixed"
+#define TOOL_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tightos/15/../../../../x86_64-tightos/include"
+#define GPLUSPLUS_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tightos/15/../../../../Includes/c++"
+#define GPLUSPLUS_TOOL_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tightos/15/../../../../Includes/c++/x86_64-tightos"
+#define GPLUSPLUS_BACKWARD_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tightos/15/../../../../Includes/c++/backward"
+#define GPLUSPLUS_LIBCXX_INCLUDE_DIR "/Apps/VisualDev/Development/Compilers/gcc/x86_64-tightos/15/../../../../Includes/c++/v1"
 #define GPLUSPLUS_INCLUDE_DIR_ADD_SYSROOT 0
 #define GPLUSPLUS_LIBCXX_INCLUDE_DIR_ADD_SYSROOT 0

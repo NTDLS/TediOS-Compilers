@@ -2019,7 +2019,7 @@ static void tcc_tcov_add_file(TCCState *s1, const char *filename)
 /* add libc crt1/crti objects */
 ST_FUNC void tccelf_add_crtbegin(TCCState *s1)
 {
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
     if (s1->output_type != TCC_OUTPUT_DLL) {
         tcc_add_crt(s1, "start.obj");
         tcc_add_crt(s1, "Main.o");
@@ -2060,8 +2060,8 @@ ST_FUNC void tccelf_add_crtbegin(TCCState *s1)
 
 ST_FUNC void tccelf_add_crtend(TCCState *s1)
 {
-#if TARGETOS_TediOS
-    tcc_add_library(s1, "TEDIOS"); /* start.obj uses it */
+#if TARGETOS_TightOS
+    tcc_add_library(s1, "TIGHTOS"); /* start.obj uses it */
 #elif TARGETOS_OpenBSD
     if (s1->output_type == TCC_OUTPUT_DLL)
         tcc_add_crt(s1, "crtendS.o");
@@ -2757,7 +2757,7 @@ static int layout_sections(TCCState *s1, int *sec_order, struct dyn_inf *d)
         s_align = s1->section_align;
 
     addr = ELF_START_ADDR;
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
     /* Applications are made as position independent code, so that they need no copies of the
        variables of libraries. But they do have an address. */
     if (s1->output_type == TCC_OUTPUT_DLL)
@@ -3048,7 +3048,7 @@ static int tcc_output_elf(TCCState *s1, FILE *f, int phnum, ElfW(Phdr) *phdr)
     if (file_type == TCC_OUTPUT_OBJ) {
         ehdr.e_type = ET_REL;
     } else {
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
         if (file_type == TCC_OUTPUT_DLL)
 #else
         if (file_type & TCC_OUTPUT_DYN)
@@ -3059,7 +3059,7 @@ static int tcc_output_elf(TCCState *s1, FILE *f, int phnum, ElfW(Phdr) *phdr)
         if (s1->elf_entryname)
             ehdr.e_entry = get_sym_addr(s1, s1->elf_entryname, 1, 0);
         else
-            ehdr.e_entry = get_sym_addr(s1, TARGETOS_TediOS ? "start" : "_start", !!(file_type & TCC_OUTPUT_EXE), 0);
+            ehdr.e_entry = get_sym_addr(s1, TARGETOS_TightOS ? "start" : "_start", !!(file_type & TCC_OUTPUT_EXE), 0);
         if (ehdr.e_entry == (addr_t)-1)
             ehdr.e_entry = text_section->sh_addr;
         if (s1->nb_errors)
@@ -3337,7 +3337,7 @@ static Section *create_bsd_note_section(TCCState *s1,
 
 static void alloc_sec_names(TCCState *s1, int is_obj);
 
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
 /* The kernel only keeps one copy of a library in memory, and knows it by its build ID: a SHA-1, as ld makes it. */
 #define BUILD_ID_SIZE 20
 
@@ -3450,7 +3450,7 @@ static int elf_output_file(TCCState *s1, const char *filename)
     create_riscv_attribute_section(s1);
 #endif
 
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
     if (file_type == TCC_OUTPUT_DLL)
         dyninf.note = create_build_id(s1);
 #endif
@@ -3472,7 +3472,7 @@ static int elf_output_file(TCCState *s1, const char *filename)
 	resolve_common_syms(s1);
 
         if (!s1->static_link) {
-#if !TARGETOS_TediOS /* the kernel does that work */
+#if !TARGETOS_TightOS /* the kernel does that work */
             if (file_type & TCC_OUTPUT_EXE) {
                 /* add interpreter section only if executable */
                 interp = new_section(s1, ".interp", SHT_PROGBITS, SHF_ALLOC);
@@ -3519,14 +3519,14 @@ static int elf_output_file(TCCState *s1, const char *filename)
 	version_add (s1);
 
     textrel = set_sec_sizes(s1);
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
     if (textrel) {
         tcc_error_noabort("the code has %d absolute address(es), but processes share it: it needs position independent code", textrel);
         goto the_end;
     }
     for (i = 1; i < s1->nb_sections; i++) {
         if ((s1->sections[i]->sh_flags & SHF_TLS) && s1->sections[i]->data_offset) {
-            tcc_error_noabort("TediOS has no thread-local variables");
+            tcc_error_noabort("TightOS has no thread-local variables");
             goto the_end;
         }
     }
@@ -3613,7 +3613,7 @@ static int elf_output_file(TCCState *s1, const char *filename)
     /* fill with final data */
     tcc_eh_frame_hdr(s1, 1);
 #endif
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
     if (dyninf.note)
         fill_build_id(s1, dyninf.note);
 #endif
@@ -4371,7 +4371,7 @@ ST_FUNC int tcc_load_dll(TCCState *s1, int fd, const char *filename, int level)
         if (dt->d_tag == DT_SONAME)
             soname = dynstr + dt->d_un.d_val;
 
-#if TARGETOS_TediOS
+#if TARGETOS_TightOS
     /* as with "ld --as-needed": version_add() adds the libraries that are really used */
     if (level == 0 && v.versym && v.verdef)
         level = 1;

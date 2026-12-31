@@ -3551,8 +3551,8 @@ static const char * const target_os_defs =
 #else
 # if defined TCC_TARGET_MACHO
     "__APPLE__\0"
-# elif TARGETOS_TediOS
-    "__TediOS__\0"
+# elif TARGETOS_TightOS
+    "__TightOS__\0"
     "__ELF__\0"
 # elif TARGETOS_FreeBSD
     "__FreeBSD__ 12\0"
@@ -3569,7 +3569,7 @@ static const char * const target_os_defs =
     "__ANDROID__\0"
 #  endif
 # endif
-# if !TARGETOS_TediOS
+# if !TARGETOS_TightOS
     "__unix__\0"
     "__unix\0"
 # endif
@@ -3601,7 +3601,7 @@ static void tcc_predefs(TCCState *s1, CString *cs, int is_asm)
       putdef(cs, "__ASSEMBLER__");
     if (s1->output_type == TCC_OUTPUT_PREPROCESS)
       putdef(cs, "__TCC_PP__");
-#ifdef TARGETOS_TediOS
+#ifdef TARGETOS_TightOS
     if (s1->run_application)
 #else
     if (s1->output_type == TCC_OUTPUT_MEMORY)

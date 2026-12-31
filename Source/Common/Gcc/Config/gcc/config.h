@@ -6,6 +6,6 @@
 #include "auto-host.h"
 #ifdef IN_GCC
 # include "ansidecl.h"
-# include "config/i386/xm-tedios.h"
+# include "config/i386/xm-tightos.h"
 #endif
 #endif /* GCC_CONFIG_H */

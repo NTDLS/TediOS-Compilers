@@ -4,4 +4,4 @@ version:
   name: "Tcc"
   publisher: "NetworkDLS"
   description: "The Tiny C Compiler."
-  url: "https://github.com/NTDLS/TediOS-Compilers"
+  url: "https://github.com/NTDLS/TightOS-Compilers"
