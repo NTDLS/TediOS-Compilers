@@ -1,6 +1,8 @@
 # TediOS: Compilers
 
-The compilers that run in TediOS: GCC, binutils, NASM and TinyCC. The changes to them are in the `README.txt` of each.
+The compilers that run in [TediOS](https://github.com/NTDLS/TediOS-System),: GCC, binutils, NASM and TinyCC.
+
+## Building
 
 This needs the repository `TediOS-System` next to it, or wherever the environment variable `TEDIOS_SYSTEM` says.
 
