@@ -102,4 +102,5 @@ It is not in a library file: each application has its own copy of what it uses. 
   `C:/Files/a.txt`, but `is_absolute()` and `filename()` do not know drives and `\`, and `absolute()` puts the current directory before a drive.
 
 The license of GCC is GPL 3, see `Source/Common/Gcc/Original/COPYING3`. It does not apply to what `gcc` makes, also not with its libraries
-(`COPYING.RUNTIME`).
+(`COPYING.RUNTIME`). Who gives away an image with GCC or binutils on it must also offer
+their source, with the changes.
